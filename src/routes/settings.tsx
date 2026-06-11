@@ -24,7 +24,7 @@ function SettingsPage() {
           className="space-y-4"
         >
           <Field label="Valor / Hora padrão (R$)"><input type="number" min={0} step={0.01} className={inputCls} value={hourlyRate} onChange={(e) => setHr(+e.target.value)} /></Field>
-          <Field label="Valor Gasolina padrão (R$)"><input type="number" min={0} step={0.01} className={inputCls} value={transportFee} onChange={(e) => setTr(+e.target.value)} /></Field>
+          <Field label="Auxílio Transporte padrão (R$)"><input type="number" min={0} step={0.01} className={inputCls} value={transportFee} onChange={(e) => setTr(+e.target.value)} /></Field>
           <div className="flex items-center gap-3">
             <Button type="submit"><Save className="h-4 w-4" />Salvar</Button>
             {saved && <span className="text-sm text-success animate-float-in">Salvo com sucesso!</span>}
