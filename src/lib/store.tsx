@@ -33,10 +33,10 @@ const seed = (): AppState => {
       { id: crypto.randomUUID(), studentId: s2, title: "Prova 1", value: 7.0, date: new Date().toISOString() },
     ],
     lessons: [
-      { id: crypto.randomUUID(), date: new Date().toISOString().slice(0, 10), startTime: "19:00", endTime: "21:00", hourlyRate: 80, includeTransport: true, transportFee: 20, status: "paid" },
-      { id: crypto.randomUUID(), date: new Date().toISOString().slice(0, 10), startTime: "20:00", endTime: "22:00", hourlyRate: 80, includeTransport: false, transportFee: 20, status: "pending" },
+      { id: crypto.randomUUID(), date: new Date().toISOString().slice(0, 10), startTime: "19:00", endTime: "21:00", hourlyRate: 80, includeTransport: true, transportFee: 15, status: "paid" },
+      { id: crypto.randomUUID(), date: new Date().toISOString().slice(0, 10), startTime: "20:00", endTime: "22:00", hourlyRate: 80, includeTransport: false, transportFee: 15, status: "pending" },
     ],
-    settings: { hourlyRate: 80, transportFee: 20 },
+    settings: { hourlyRate: 80, transportFee: 15 },
   };
 };
 
