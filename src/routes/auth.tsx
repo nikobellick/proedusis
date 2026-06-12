@@ -31,6 +31,7 @@ function AuthPage() {
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [needsConfirmation, setNeedsConfirmation] = useState(false);
 
   const destination = search.redirect?.startsWith("/") ? search.redirect : "/";
 
@@ -38,6 +39,7 @@ function AuthPage() {
     event.preventDefault();
     setMessage("");
     setIsError(false);
+    setNeedsConfirmation(false);
     const validEmail = emailSchema.safeParse(email);
     const validPassword = passwordSchema.safeParse(password);
     if (!validEmail.success || !validPassword.success) {
@@ -66,14 +68,43 @@ function AuthPage() {
 
     if (result.error) {
       setIsError(true);
-      setMessage(mode === "login" ? "E-mail ou senha incorretos." : result.error.message);
+      if (result.error.code === "email_not_confirmed") {
+        setNeedsConfirmation(true);
+        setMessage("Seu cadastro foi encontrado, mas o e-mail ainda não foi confirmado.");
+      } else {
+        setMessage(mode === "login" ? "E-mail ou senha incorretos." : result.error.message);
+      }
       return;
     }
     if (mode === "signup" && !result.data.session) {
+      setNeedsConfirmation(true);
       setMessage("Conta criada! Confirme seu e-mail para entrar.");
       return;
     }
     await navigate({ to: destination });
+  }
+
+  async function handleResendConfirmation() {
+    const validEmail = emailSchema.safeParse(email);
+    if (!validEmail.success) {
+      setIsError(true);
+      setMessage(validEmail.error.issues[0]?.message ?? "Digite um e-mail válido.");
+      return;
+    }
+
+    setLoading(true);
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: validEmail.data,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    setLoading(false);
+    setIsError(Boolean(error));
+    setMessage(
+      error
+        ? "Não foi possível reenviar agora. Aguarde alguns instantes e tente novamente."
+        : "E-mail de confirmação reenviado. Verifique também a caixa de spam.",
+    );
   }
 
   async function handleGoogle() {
@@ -164,12 +195,23 @@ function AuthPage() {
             </span>
           </label>
           {message && (
-            <p
+            <div
               role="status"
               className={`rounded-xl border px-3 py-2 text-xs ${isError ? "border-destructive/30 bg-destructive/10 text-destructive" : "border-success/30 bg-success/10 text-success"}`}
             >
-              {message}
-            </p>
+              <p>{message}</p>
+              {needsConfirmation && (
+                <Button
+                  type="button"
+                  variant="link"
+                  className="mt-1 h-auto p-0 text-xs text-current underline"
+                  disabled={loading}
+                  onClick={handleResendConfirmation}
+                >
+                  Reenviar e-mail de confirmação
+                </Button>
+              )}
+            </div>
           )}
           <Button className="glow-primary h-11 w-full rounded-xl" type="submit" disabled={loading}>
             {loading ? "Aguarde..." : mode === "login" ? "Entrar na conta" : "Criar minha conta"}
