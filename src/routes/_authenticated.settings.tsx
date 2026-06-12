@@ -4,7 +4,7 @@ import { Save } from "lucide-react";
 import { useStore } from "../lib/store";
 import { GlassCard, PageHeader, Button, Field, inputCls } from "../components/ui-bits";
 
-export const Route = createFileRoute("/settings")({
+export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: "Configurações · EduMaster Pro" }] }),
   component: SettingsPage,
 });

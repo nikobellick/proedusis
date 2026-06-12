@@ -5,7 +5,7 @@ import { useStore } from "../lib/store";
 import { CLASS_COLORS, type SchoolClass } from "../lib/types";
 import { GlassCard, PageHeader, Button, Modal, Field, inputCls, Stagger } from "../components/ui-bits";
 
-export const Route = createFileRoute("/classes")({
+export const Route = createFileRoute("/_authenticated/classes")({
   head: () => ({ meta: [{ title: "Turmas · EduMaster Pro" }] }),
   component: ClassesPage,
 });

@@ -5,7 +5,7 @@ import { useStore } from "../lib/store";
 import type { Student } from "../lib/types";
 import { GlassCard, PageHeader, Button, Modal, Field, inputCls, Badge, Stagger } from "../components/ui-bits";
 
-export const Route = createFileRoute("/students")({
+export const Route = createFileRoute("/_authenticated/students")({
   head: () => ({ meta: [{ title: "Alunos · EduMaster Pro" }] }),
   component: StudentsPage,
 });

@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { StoreProvider } from "../lib/store";
-import { AppShell } from "../components/AppShell";
 
 function NotFoundComponent() {
   return (
@@ -86,7 +85,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <StoreProvider>
-        <AppShell><Outlet /></AppShell>
+        <Outlet />
       </StoreProvider>
     </QueryClientProvider>
   );

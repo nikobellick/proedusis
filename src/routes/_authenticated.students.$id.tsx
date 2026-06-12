@@ -4,7 +4,7 @@ import { ArrowLeft, Mail, Phone, CheckCircle2, XCircle, AlertCircle, Plus } from
 import { useStore } from "../lib/store";
 import { GlassCard, Button, CircularProgress, Badge, Modal, Field, inputCls } from "../components/ui-bits";
 
-export const Route = createFileRoute("/students/$id")({
+export const Route = createFileRoute("/_authenticated/students/$id")({
   head: () => ({ meta: [{ title: "Perfil do Aluno · EduMaster Pro" }] }),
   component: StudentProfile,
 });

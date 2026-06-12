@@ -4,7 +4,7 @@ import { CheckCircle2, Trash2, Wallet, AlertCircle, Plus } from "lucide-react";
 import { useStore, durationHours, lessonValue } from "../lib/store";
 import { GlassCard, PageHeader, Button, Field, inputCls, Badge, CountUp } from "../components/ui-bits";
 
-export const Route = createFileRoute("/financial")({
+export const Route = createFileRoute("/_authenticated/financial")({
   head: () => ({ meta: [{ title: "Financeiro · EduMaster Pro" }] }),
   component: FinancialPage,
 });

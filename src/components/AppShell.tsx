@@ -1,6 +1,17 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Users, GraduationCap, Wallet, Settings, GraduationCap as Logo } from "lucide-react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  LayoutDashboard,
+  Users,
+  GraduationCap,
+  Wallet,
+  Settings,
+  GraduationCap as Logo,
+  LogOut,
+} from "lucide-react";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -12,6 +23,15 @@ const nav = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/auth", replace: true });
+  }
 
   return (
     <div className="flex min-h-screen w-full">
@@ -40,15 +60,27 @@ export function AppShell({ children }: { children: ReactNode }) {
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5",
                 ].join(" ")}
               >
-                <Icon className={["h-4 w-4 transition-transform group-hover:scale-110", active ? "text-primary" : ""].join(" ")} />
+                <Icon
+                  className={[
+                    "h-4 w-4 transition-transform group-hover:scale-110",
+                    active ? "text-primary" : "",
+                  ].join(" ")}
+                />
                 <span className="font-medium">{label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="px-4 py-4 text-[11px] text-muted-foreground">
-          v1.0 · Made with care
+        <div className="px-3 py-4">
+          <Button
+            variant="ghost"
+            className="w-full justify-start rounded-xl text-muted-foreground"
+            onClick={handleSignOut}
+          >
+            <LogOut />
+            Sair
+          </Button>
         </div>
       </aside>
 
@@ -57,12 +89,28 @@ export function AppShell({ children }: { children: ReactNode }) {
         {nav.map(({ to, icon: Icon, label }) => {
           const active = to === "/" ? pathname === "/" : pathname.startsWith(to);
           return (
-            <Link key={to} to={to} className={["flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px]", active ? "bg-primary/20 text-primary" : "text-muted-foreground"].join(" ")}>
+            <Link
+              key={to}
+              to={to}
+              className={[
+                "flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px]",
+                active ? "bg-primary/20 text-primary" : "text-muted-foreground",
+              ].join(" ")}
+            >
               <Icon className="h-4 w-4" />
               <span>{label}</span>
             </Link>
           );
         })}
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Sair"
+          className="h-auto rounded-xl text-muted-foreground"
+          onClick={handleSignOut}
+        >
+          <LogOut />
+        </Button>
       </div>
 
       <main className="flex-1 min-w-0 px-4 md:px-8 py-6 md:py-8 pb-24 md:pb-8">{children}</main>
