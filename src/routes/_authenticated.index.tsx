@@ -3,7 +3,7 @@ import { Users, GraduationCap, Clock, DollarSign, TrendingUp, Calendar } from "l
 import { useStore, durationHours, lessonValue } from "../lib/store";
 import { GlassCard, PageHeader, CountUp, Badge, Stagger } from "../components/ui-bits";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({ meta: [{ title: "Dashboard · EduMaster Pro" }] }),
   component: Dashboard,
 });
