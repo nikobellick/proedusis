@@ -385,7 +385,7 @@ async function migrateLegacy(legacy: AppState, uid: string) {
         };
       })
       .filter(Boolean);
-    if (rows.length) await supabase.from("attendance").insert(rows as DbRow[]);
+    if (rows.length) await supabase.from("attendance").insert(rows as never);
   }
   if (legacy.settings) {
     await supabase.from("user_settings").upsert({
