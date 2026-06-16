@@ -370,7 +370,7 @@ async function migrateLegacy(legacy: AppState, uid: string) {
         };
       })
       .filter(Boolean);
-    if (rows.length) await supabase.from("grades").insert(rows as DbRow[]);
+    if (rows.length) await supabase.from("grades").insert(rows as never);
   }
   if (legacy.attendance?.length) {
     const rows = legacy.attendance
