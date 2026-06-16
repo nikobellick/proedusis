@@ -199,12 +199,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setState((s) => ({ ...s, students: [...s.students, mapStudent(data)] }));
     },
     updateStudent: async (id, st) => {
-      const patch: DbRow = {};
+      const patch: Record<string, unknown> = {};
       if (st.name !== undefined) patch.name = st.name;
       if (st.email !== undefined) patch.email = st.email;
       if (st.phone !== undefined) patch.phone = st.phone;
       if (st.classId !== undefined) patch.class_id = st.classId || null;
-      const { error } = await supabase.from("students").update(patch).eq("id", id);
+      const { error } = await supabase
+        .from("students")
+        .update(patch as never)
+        .eq("id", id);
       if (error) throw error;
       setState((s) => ({
         ...s,
