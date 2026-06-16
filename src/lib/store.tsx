@@ -275,7 +275,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setState((s) => ({ ...s, lessons: [...s.lessons, mapLesson(data)] }));
     },
     updateLesson: async (id, l) => {
-      const patch: DbRow = {};
+      const patch: Record<string, unknown> = {};
       if (l.date !== undefined) patch.date = l.date;
       if (l.startTime !== undefined) patch.start_time = l.startTime;
       if (l.endTime !== undefined) patch.end_time = l.endTime;
@@ -283,7 +283,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (l.includeTransport !== undefined) patch.include_transport = l.includeTransport;
       if (l.transportFee !== undefined) patch.transport_fee = l.transportFee;
       if (l.status !== undefined) patch.status = l.status;
-      const { error } = await supabase.from("lessons").update(patch).eq("id", id);
+      const { error } = await supabase
+        .from("lessons")
+        .update(patch as never)
+        .eq("id", id);
       if (error) throw error;
       setState((s) => ({
         ...s,
