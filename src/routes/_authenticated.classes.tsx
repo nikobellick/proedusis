@@ -22,33 +22,31 @@ function ClassesPage() {
     <div>
       <PageHeader title="Turmas" subtitle={`${activeClasses.length} ativa(s) · ${completedClasses.length} concluída(s)`} action={<Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" />Nova Turma</Button>} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Stagger>
-          {state.classes.map((c) => {
-            const studentCount = state.students.filter((s) => s.classId === c.id).length;
-            return (
-              <GlassCard key={c.id} className="relative overflow-hidden hover:-translate-y-0.5 group">
-                <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition pointer-events-none" style={{ background: `radial-gradient(at 100% 0%, ${c.color} 0%, transparent 60%)` }} />
-                <div className="relative">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl text-white shrink-0" style={{ background: `linear-gradient(135deg, ${c.color}, oklch(0.35 0.15 285))`, boxShadow: `0 8px 24px -8px ${c.color}` }}><BookOpen className="h-5 w-5" /></div>
-                    <div className="flex gap-1">
-                      <button onClick={() => setEditing(c)} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground"><Pencil className="h-3.5 w-3.5" /></button>
-                      <button onClick={() => { if (confirm(`Excluir ${c.name}?`)) deleteClass(c.id); }} className="p-1.5 rounded-lg hover:bg-destructive/20 text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
-                    </div>
-                  </div>
-                  <h3 className="text-lg font-semibold truncate">{c.name}</h3>
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground mt-0.5">{c.subject}</p>
-                  <div className="mt-4 space-y-1.5 text-sm">
-                    <div className="flex items-center gap-2 text-muted-foreground"><Clock className="h-3.5 w-3.5" style={{ color: c.color }} />{c.schedule || "—"}</div>
-                    <div className="flex items-center gap-2 text-muted-foreground"><MapPin className="h-3.5 w-3.5" style={{ color: c.color }} />{c.room || "—"}</div>
-                    <div className="flex items-center gap-2 text-muted-foreground"><Users className="h-3.5 w-3.5" style={{ color: c.color }} />{studentCount} aluno(s)</div>
-                  </div>
-                </div>
-              </GlassCard>
-            );
-          })}
-        </Stagger>
+      <div className="space-y-6">
+        {activeClasses.length > 0 && (
+          <div>
+            <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-3">Turmas Ativas</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <Stagger>
+                {activeClasses.map((c) => (
+                  <ClassCard key={c.id} cls={c} studentCount={state.students.filter((s) => s.classId === c.id).length} onEdit={() => setEditing(c)} onDelete={() => { if (confirm(`Excluir ${c.name}?`)) deleteClass(c.id); }} onToggleComplete={() => updateClass(c.id, { completed: true })} />
+                ))}
+              </Stagger>
+            </div>
+          </div>
+        )}
+        {completedClasses.length > 0 && (
+          <div>
+            <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground mb-3">Turmas Concluídas</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <Stagger>
+                {completedClasses.map((c) => (
+                  <ClassCard key={c.id} cls={c} studentCount={state.students.filter((s) => s.classId === c.id).length} onEdit={() => setEditing(c)} onDelete={() => { if (confirm(`Excluir ${c.name}?`)) deleteClass(c.id); }} onToggleComplete={() => updateClass(c.id, { completed: false })} completed />
+                ))}
+              </Stagger>
+            </div>
+          </div>
+        )}
       </div>
 
       {(creating || editing) && (
