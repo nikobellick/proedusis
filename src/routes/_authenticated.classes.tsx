@@ -15,9 +15,12 @@ function ClassesPage() {
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<SchoolClass | null>(null);
 
+  const activeClasses = state.classes.filter((c) => !c.completed);
+  const completedClasses = state.classes.filter((c) => c.completed);
+
   return (
     <div>
-      <PageHeader title="Turmas" subtitle={`${state.classes.length} turma(s) ativas`} action={<Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" />Nova Turma</Button>} />
+      <PageHeader title="Turmas" subtitle={`${activeClasses.length} ativa(s) · ${completedClasses.length} concluída(s)`} action={<Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" />Nova Turma</Button>} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <Stagger>
