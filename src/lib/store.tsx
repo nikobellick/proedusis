@@ -42,6 +42,7 @@ const mapClass = (r: DbRow): SchoolClass => ({
   schedule: (r.schedule as string) ?? "",
   room: (r.room as string) ?? "",
   color: (r.color as string) ?? "#6C5CE7",
+  completed: Boolean(r.completed),
 });
 const mapStudent = (r: DbRow): Student => ({
   id: r.id as string,
