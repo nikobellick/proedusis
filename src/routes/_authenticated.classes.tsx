@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Clock, MapPin, BookOpen, Users, Pencil, Trash2 } from "lucide-react";
+import { Plus, Clock, MapPin, BookOpen, Users, Pencil, Trash2, CheckCircle2, RotateCcw } from "lucide-react";
 import { useStore } from "../lib/store";
 import { CLASS_COLORS, type SchoolClass } from "../lib/types";
-import { GlassCard, PageHeader, Button, Modal, Field, inputCls, Stagger } from "../components/ui-bits";
+import { GlassCard, PageHeader, Button, Modal, Field, inputCls, Stagger, Badge } from "../components/ui-bits";
 
 export const Route = createFileRoute("/_authenticated/classes")({
   head: () => ({ meta: [{ title: "Turmas · EduMaster Pro" }] }),
