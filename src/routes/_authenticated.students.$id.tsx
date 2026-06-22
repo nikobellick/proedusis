@@ -61,7 +61,7 @@ function StudentProfile() {
           </div>
         </GlassCard>
         <GlassCard className="flex items-center justify-around gap-4">
-          <CircularProgress value={avg} max={10} label={avg.toFixed(1)} sublabel="Média Geral" color="oklch(0.82 0.14 80)" />
+          <CircularProgress value={avg} max={100} label={avg.toFixed(1)} sublabel="Média Geral" color="oklch(0.82 0.14 80)" />
           <div className="text-sm text-muted-foreground">
             <div>Total avaliações: <span className="text-foreground font-semibold">{grades.length}</span></div>
             <div>Maior nota: <span className="text-foreground font-semibold">{grades.length ? Math.max(...grades.map((g) => g.value)).toFixed(1) : "—"}</span></div>
