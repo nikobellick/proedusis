@@ -61,7 +61,7 @@ function StudentProfile() {
           </div>
         </GlassCard>
         <GlassCard className="flex items-center justify-around gap-4">
-          <CircularProgress value={avg} max={10} label={avg.toFixed(1)} sublabel="Média Geral" color="oklch(0.82 0.14 80)" />
+          <CircularProgress value={avg} max={100} label={avg.toFixed(1)} sublabel="Média Geral" color="oklch(0.82 0.14 80)" />
           <div className="text-sm text-muted-foreground">
             <div>Total avaliações: <span className="text-foreground font-semibold">{grades.length}</span></div>
             <div>Maior nota: <span className="text-foreground font-semibold">{grades.length ? Math.max(...grades.map((g) => g.value)).toFixed(1) : "—"}</span></div>
@@ -107,7 +107,7 @@ function StudentProfile() {
                     <div className="text-sm font-medium">{g.title}</div>
                     <div className="text-xs text-muted-foreground">{new Date(g.date).toLocaleDateString("pt-BR")}</div>
                   </div>
-                  <div className={`text-xl font-bold ${g.value >= 7 ? "text-success" : g.value >= 5 ? "text-warning" : "text-destructive"}`}>{g.value.toFixed(1)}</div>
+                  <div className={`text-xl font-bold ${g.value >= 60 ? "text-success" : "text-destructive"}`}>{g.value.toFixed(1)}</div>
                 </div>
               ))}
             </div>
@@ -133,12 +133,17 @@ function StudentProfile() {
 
 function AddGrade({ onClose, onSave }: { onClose: () => void; onSave: (t: string, v: number) => void }) {
   const [title, setTitle] = useState("");
-  const [value, setValue] = useState(7);
+  const [value, setValue] = useState(70);
+  const status = value >= 60 ? "Aprovado" : "Recuperação";
+  const statusColor = value >= 60 ? "text-success" : "text-destructive";
   return (
     <Modal open onClose={onClose} title="Lançar Nota">
       <form onSubmit={(e) => { e.preventDefault(); onSave(title || "Avaliação", value); }} className="space-y-4">
         <Field label="Título"><input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
-        <Field label={`Nota: ${value.toFixed(1)}`}><input type="range" min={0} max={10} step={0.1} value={value} onChange={(e) => setValue(+e.target.value)} className="w-full accent-warning" /></Field>
+        <Field label={`Nota: ${value.toFixed(0)} / 100`}>
+          <input type="range" min={1} max={100} step={1} value={value} onChange={(e) => setValue(+e.target.value)} className="w-full accent-warning" />
+        </Field>
+        <div className={`text-sm font-semibold ${statusColor}`}>Status: {status}</div>
         <div className="flex justify-end gap-2"><Button variant="ghost" type="button" onClick={onClose}>Cancelar</Button><Button variant="warning" type="submit">Salvar</Button></div>
       </form>
     </Modal>

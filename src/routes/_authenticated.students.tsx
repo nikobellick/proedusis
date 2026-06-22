@@ -173,12 +173,17 @@ function StudentsPage() {
 
 function QuickGradeModal({ student, onClose, onSave }: { student: Student; onClose: () => void; onSave: (t: string, v: number) => void }) {
   const [title, setTitle] = useState("");
-  const [value, setValue] = useState(7);
+  const [value, setValue] = useState(70);
+  const status = value >= 60 ? "Aprovado" : "Recuperação";
+  const statusColor = value >= 60 ? "text-success" : "text-destructive";
   return (
     <Modal open onClose={onClose} title={`Lançar Nota · ${student.name}`}>
       <form onSubmit={(e) => { e.preventDefault(); onSave(title || "Avaliação", value); }} className="space-y-4">
         <Field label="Título"><input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex: Prova bimestral" /></Field>
-        <Field label={`Nota: ${value.toFixed(1)}`}><input type="range" min={0} max={10} step={0.1} value={value} onChange={(e) => setValue(+e.target.value)} className="w-full accent-primary" /></Field>
+        <Field label={`Nota: ${value.toFixed(0)} / 100`}>
+          <input type="range" min={1} max={100} step={1} value={value} onChange={(e) => setValue(+e.target.value)} className="w-full accent-primary" />
+        </Field>
+        <div className={`text-sm font-semibold ${statusColor}`}>Status: {status} {value >= 60 ? "(≥ 60)" : "(< 60)"}</div>
         <div className="flex justify-end gap-2"><Button variant="ghost" type="button" onClick={onClose}>Cancelar</Button><Button variant="warning" type="submit">Salvar Nota</Button></div>
       </form>
     </Modal>
