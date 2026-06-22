@@ -37,7 +37,7 @@ function Dashboard() {
     <div>
       <PageHeader title="Dashboard" subtitle="Visão geral da sua operação como professor" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
         <Stagger>
           {metrics.map((m) => (
             <GlassCard key={m.label} className="overflow-hidden relative group hover:-translate-y-0.5">
