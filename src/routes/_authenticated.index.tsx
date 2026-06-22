@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Users, GraduationCap, Clock, DollarSign, TrendingUp, Calendar } from "lucide-react";
+import { Users, GraduationCap, Clock, DollarSign, TrendingUp, Calendar, CheckCircle2 } from "lucide-react";
 import { useStore, durationHours, lessonValue } from "../lib/store";
 import { GlassCard, PageHeader, CountUp, Badge, Stagger } from "../components/ui-bits";
 
