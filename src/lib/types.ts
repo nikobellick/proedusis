@@ -7,6 +7,7 @@ export interface SchoolClass {
   schedule: string;
   room: string;
   color: ClassColor;
+  completed?: boolean;
 }
 
 export interface Student {

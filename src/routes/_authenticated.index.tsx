@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Users, GraduationCap, Clock, DollarSign, TrendingUp, Calendar } from "lucide-react";
+import { Users, GraduationCap, Clock, DollarSign, TrendingUp, Calendar, CheckCircle2 } from "lucide-react";
 import { useStore, durationHours, lessonValue } from "../lib/store";
 import { GlassCard, PageHeader, CountUp, Badge, Stagger } from "../components/ui-bits";
 
@@ -20,9 +20,13 @@ function Dashboard() {
   const totalPaid = state.lessons.filter((l) => l.status === "paid").reduce((a, l) => a + lessonValue(l), 0);
   const totalPending = state.lessons.filter((l) => l.status === "pending").reduce((a, l) => a + lessonValue(l), 0);
 
+  const completedClasses = state.classes.filter((c) => c.completed).length;
+  const activeClasses = state.classes.length - completedClasses;
+
   const metrics = [
     { label: "Alunos Cadastrados", value: state.students.length, icon: Users, color: "from-primary to-[oklch(0.55_0.22_295)]", glow: "glow-primary" },
-    { label: "Turmas Ativas", value: state.classes.length, icon: GraduationCap, color: "from-info to-[oklch(0.7_0.13_200)]", glow: "glow-info" },
+    { label: "Turmas Ativas", value: activeClasses, icon: GraduationCap, color: "from-info to-[oklch(0.7_0.13_200)]", glow: "glow-info" },
+    { label: "Turmas Concluídas", value: completedClasses, icon: CheckCircle2, color: "from-success to-[oklch(0.6_0.16_170)]", glow: "glow-success" },
     { label: "Horas no Mês", value: hoursMonth, icon: Clock, color: "from-warning to-[oklch(0.75_0.15_70)]", glow: "glow-warning", decimals: 1 },
     { label: "Receita no Mês", value: revenueMonth, icon: DollarSign, color: "from-success to-[oklch(0.6_0.16_170)]", glow: "glow-success", prefix: "R$ ", decimals: 2 },
   ];
@@ -33,7 +37,7 @@ function Dashboard() {
     <div>
       <PageHeader title="Dashboard" subtitle="Visão geral da sua operação como professor" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
         <Stagger>
           {metrics.map((m) => (
             <GlassCard key={m.label} className="overflow-hidden relative group hover:-translate-y-0.5">

@@ -52,6 +52,7 @@ export type Database = {
       classes: {
         Row: {
           color: string
+          completed: boolean
           created_at: string
           id: string
           name: string
@@ -63,6 +64,7 @@ export type Database = {
         }
         Insert: {
           color?: string
+          completed?: boolean
           created_at?: string
           id?: string
           name: string
@@ -74,6 +76,7 @@ export type Database = {
         }
         Update: {
           color?: string
+          completed?: boolean
           created_at?: string
           id?: string
           name?: string
