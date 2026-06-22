@@ -5,6 +5,7 @@ import {
   Users,
   GraduationCap,
   Wallet,
+  FileBarChart,
   Settings,
   GraduationCap as Logo,
   LogOut,
@@ -18,6 +19,7 @@ const nav = [
   { to: "/students", label: "Alunos", icon: Users },
   { to: "/classes", label: "Turmas", icon: GraduationCap },
   { to: "/financial", label: "Financeiro", icon: Wallet },
+  { to: "/reports", label: "Relatórios", icon: FileBarChart },
   { to: "/settings", label: "Configurações", icon: Settings },
 ] as const;
 
