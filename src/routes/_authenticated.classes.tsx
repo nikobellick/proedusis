@@ -64,6 +64,36 @@ function ClassesPage() {
   );
 }
 
+function ClassCard({ cls, studentCount, onEdit, onDelete, onToggleComplete, completed = false }: { cls: SchoolClass; studentCount: number; onEdit: () => void; onDelete: () => void; onToggleComplete: () => void; completed?: boolean }) {
+  return (
+    <GlassCard className={`relative overflow-hidden hover:-translate-y-0.5 group ${completed ? "opacity-70" : ""}`}>
+      <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition pointer-events-none" style={{ background: `radial-gradient(at 100% 0%, ${cls.color} 0%, transparent 60%)` }} />
+      <div className="relative">
+        <div className="flex items-start justify-between mb-3">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl text-white shrink-0" style={{ background: `linear-gradient(135deg, ${cls.color}, oklch(0.35 0.15 285))`, boxShadow: `0 8px 24px -8px ${cls.color}` }}><BookOpen className="h-5 w-5" /></div>
+          <div className="flex gap-1">
+            <button title={completed ? "Reativar turma" : "Concluir turma"} onClick={onToggleComplete} className={`p-1.5 rounded-lg hover:bg-white/10 ${completed ? "text-success" : "text-muted-foreground hover:text-success"}`}>
+              {completed ? <RotateCcw className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+            </button>
+            <button onClick={onEdit} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground"><Pencil className="h-3.5 w-3.5" /></button>
+            <button onClick={onDelete} className="p-1.5 rounded-lg hover:bg-destructive/20 text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <h3 className="text-lg font-semibold truncate">{cls.name}</h3>
+          {completed && <Badge color="success">Concluída</Badge>}
+        </div>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground mt-0.5">{cls.subject}</p>
+        <div className="mt-4 space-y-1.5 text-sm">
+          <div className="flex items-center gap-2 text-muted-foreground"><Clock className="h-3.5 w-3.5" style={{ color: cls.color }} />{cls.schedule || "—"}</div>
+          <div className="flex items-center gap-2 text-muted-foreground"><MapPin className="h-3.5 w-3.5" style={{ color: cls.color }} />{cls.room || "—"}</div>
+          <div className="flex items-center gap-2 text-muted-foreground"><Users className="h-3.5 w-3.5" style={{ color: cls.color }} />{studentCount} aluno(s)</div>
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
+
 function ClassForm({ cls, onClose, onSave }: { cls: SchoolClass | null; onClose: () => void; onSave: (c: Omit<SchoolClass, "id">) => void }) {
   const [name, setName] = useState(cls?.name ?? "");
   const [subject, setSubject] = useState(cls?.subject ?? "");
