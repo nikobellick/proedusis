@@ -20,9 +20,13 @@ function Dashboard() {
   const totalPaid = state.lessons.filter((l) => l.status === "paid").reduce((a, l) => a + lessonValue(l), 0);
   const totalPending = state.lessons.filter((l) => l.status === "pending").reduce((a, l) => a + lessonValue(l), 0);
 
+  const completedClasses = state.classes.filter((c) => c.completed).length;
+  const activeClasses = state.classes.length - completedClasses;
+
   const metrics = [
     { label: "Alunos Cadastrados", value: state.students.length, icon: Users, color: "from-primary to-[oklch(0.55_0.22_295)]", glow: "glow-primary" },
-    { label: "Turmas Ativas", value: state.classes.length, icon: GraduationCap, color: "from-info to-[oklch(0.7_0.13_200)]", glow: "glow-info" },
+    { label: "Turmas Ativas", value: activeClasses, icon: GraduationCap, color: "from-info to-[oklch(0.7_0.13_200)]", glow: "glow-info" },
+    { label: "Turmas Concluídas", value: completedClasses, icon: CheckCircle2, color: "from-success to-[oklch(0.6_0.16_170)]", glow: "glow-success" },
     { label: "Horas no Mês", value: hoursMonth, icon: Clock, color: "from-warning to-[oklch(0.75_0.15_70)]", glow: "glow-warning", decimals: 1 },
     { label: "Receita no Mês", value: revenueMonth, icon: DollarSign, color: "from-success to-[oklch(0.6_0.16_170)]", glow: "glow-success", prefix: "R$ ", decimals: 2 },
   ];
