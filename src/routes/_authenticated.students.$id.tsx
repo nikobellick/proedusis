@@ -107,7 +107,7 @@ function StudentProfile() {
                     <div className="text-sm font-medium">{g.title}</div>
                     <div className="text-xs text-muted-foreground">{new Date(g.date).toLocaleDateString("pt-BR")}</div>
                   </div>
-                  <div className={`text-xl font-bold ${g.value >= 7 ? "text-success" : g.value >= 5 ? "text-warning" : "text-destructive"}`}>{g.value.toFixed(1)}</div>
+                  <div className={`text-xl font-bold ${g.value >= 60 ? "text-success" : "text-destructive"}`}>{g.value.toFixed(1)}</div>
                 </div>
               ))}
             </div>
