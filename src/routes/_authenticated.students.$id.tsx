@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/students/$id")({
 });
 
 function StudentProfile() {
-  const { id } = useParams({ from: "/students/$id" });
+  const { id } = useParams({ from: "/_authenticated/students/$id" });
   const { state, addAttendance, addGrade } = useStore();
   const student = state.students.find((s) => s.id === id);
   const [tab, setTab] = useState<"attendance" | "grades">("attendance");
