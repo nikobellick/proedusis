@@ -244,7 +244,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_dashboard_summary: {
+        Args: { p_end: string; p_start: string; p_today: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
