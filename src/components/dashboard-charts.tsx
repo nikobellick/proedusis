@@ -15,7 +15,7 @@ function Empty({ detail }: { detail?: string }) {
   return <div className="flex h-[260px] flex-col items-center justify-center gap-3 text-center text-muted-foreground"><BarChart3 className="h-9 w-9 opacity-40" /><p className="text-sm">Sem dados neste período</p>{detail && <p className="max-w-sm text-xs leading-relaxed">{detail}</p>}</div>;
 }
 function ChartPanel({ title, subtitle, hasData, children, detail, className = '' }: { title: string; subtitle: string; hasData: boolean; children?: ReactNode; detail?: string; className?: string }) {
-  return <GlassCard className={`min-w-0 ${className}`} role="region" aria-label={title}>
+  return <GlassCard className={`min-w-0 overflow-hidden ${className}`} role="region" aria-label={title}>
     <h2 className="text-base font-semibold">{title}</h2><p className="mt-1 mb-5 text-xs text-muted-foreground">{subtitle}</p>
     {hasData ? <div className="h-[260px] w-full min-w-0">{children}</div> : <Empty detail={detail} />}
   </GlassCard>;

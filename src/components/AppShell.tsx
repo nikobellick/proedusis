@@ -87,7 +87,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Mobile top nav */}
-      <div className="md:hidden fixed bottom-3 left-3 right-3 z-50 glass-strong rounded-2xl px-2 py-2 flex justify-around">
+      <div className="md:hidden fixed bottom-3 left-3 right-3 z-50 glass-strong rounded-2xl px-1 py-2 grid grid-cols-7 gap-0.5">
         {nav.map(({ to, icon: Icon, label }) => {
           const active = to === "/" ? pathname === "/" : pathname.startsWith(to);
           return (
@@ -95,12 +95,12 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               className={[
-                "flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px]",
+                "min-w-0 flex flex-col items-center gap-0.5 px-0.5 py-1.5 rounded-xl text-[9px]",
                 active ? "bg-primary/20 text-primary" : "text-muted-foreground",
               ].join(" ")}
             >
               <Icon className="h-4 w-4" />
-              <span>{label}</span>
+              <span className="max-w-full truncate">{label}</span>
             </Link>
           );
         })}
@@ -108,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           variant="ghost"
           size="icon"
           aria-label="Sair"
-          className="h-auto rounded-xl text-muted-foreground"
+          className="h-auto w-full min-w-0 rounded-xl text-muted-foreground"
           onClick={handleSignOut}
         >
           <LogOut />
